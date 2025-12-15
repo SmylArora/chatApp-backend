@@ -12,4 +12,5 @@ router.post("/logout",logout);
 router.put('./updateProfile', protectRoute , updateProfile);
 
 router.get('/checkauth', protectRoute,checkAuth);
+
 export default router;
