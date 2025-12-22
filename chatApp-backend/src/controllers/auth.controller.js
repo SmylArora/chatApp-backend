@@ -90,7 +90,7 @@ export const updateProfile = async (req, resp) => {
         if (!profilePic) {
             return resp.status(400).json({ message: "Profile Picture is required" });
         }
-        const uploadResponse = await cloudinary.uploader(profilePic);
+        const uploadResponse = await cloudinary.uploader.upload(profilePic);
         const updatedUser = await User.findByIdAndUpdate(userId, { profilePic: uploadResponse.secure_url }, { new: true });
 
 
@@ -104,7 +104,7 @@ export const updateProfile = async (req, resp) => {
 }
 export const checkAuth = (req, resp)=>{
     try {
-        resp.status(200).json({message:"User Verified"})
+        resp.status(200).json(req.user)
 
     }catch(error){
         console.log(error, "error in checking auth");

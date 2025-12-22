@@ -59,7 +59,7 @@ export const sendMessage = async(req, resp)=>{
    await newMessage.save();
    //Socket for realtime message functionality = socket.io
 
-   
+
    resp.status(201).json(newMessage);
 
     } catch(error){
