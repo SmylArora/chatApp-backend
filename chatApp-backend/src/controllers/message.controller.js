@@ -41,7 +41,7 @@ export const getMessages = async(req, resp)=>{
 export const sendMessage = async(req, resp)=>{
     try{
         const {text , image} = req.body;
-        const { id: receiverId} = req.params;
+        const { id:  reciverId} = req.params;
         const senderId =req.user._id;
         let imageUrl;
         if(image){
@@ -50,7 +50,7 @@ export const sendMessage = async(req, resp)=>{
         }
         const newMessage = new Message({
             senderId,
-           receiverId, 
+            reciverId, 
             text, 
             image:imageUrl,
         })
