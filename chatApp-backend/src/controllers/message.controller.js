@@ -1,8 +1,8 @@
 import User from "../models/user.model.js";
 import Message from "../models/message.model.js";
 import cloudinary from "../lib/cloudinary.js";
-
-
+import { getReceiverSocketId } from "../lib/socket.js";
+import { io } from "../lib/socket.js";
 export const getUsersForSidebar = async (req, resp) => {
     try {
         const loggedInUserID = req.user._id;
@@ -59,6 +59,11 @@ export const sendMessage = async(req, resp)=>{
    await newMessage.save();
    //Socket for realtime message functionality = socket.io
 
+   const receiverSocketId=getReceiverSocketId(reciverId);
+   if(receiverSocketId){
+    io.to(receiverSocketId).emit("newMessage",newMessage);
+
+   }
 
    resp.status(201).json(newMessage);
 
